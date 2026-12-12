@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AURELIA | Premium Fashion Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#faf8f5;
+    color:#29251f;
+}
+
+/* TOP BAR */
+
+.topbar{
+    background:#25231f;
+    color:white;
+    text-align:center;
+    padding:10px;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+/* HEADER */
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 6%;
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 3px 15px #00000008;
+}
+
+.logo{
+    font-family:'Playfair Display',serif;
+    font-size:30px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.logo span{
+    color:#b47b5b;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#29251f;
+    font-size:13px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#b47b5b;
+}
+
+.header-btn{
+    background:#29251f;
+    color:white;
+    padding:12px 20px;
+    text-decoration:none;
+    font-size:12px;
+}
+
+/* HERO */
+
+.hero{
+    height:620px;
+    background:
+    linear-gradient(90deg,#0009,#0002),
+    url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=90');
+
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:8%;
+    color:white;
+}
+
+.hero-content{
+    max-width:600px;
+    animation:appear 1s ease;
+}
+
+.hero-content small{
+    letter-spacing:4px;
+    color:#f0c5a9;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:75px;
+    line-height:1.1;
+    margin:20px 0;
+}
+
+.hero h1 span{
+    color:#e9b99a;
+    font-style:italic;
+}
+
+.hero p{
+    font-size:14px;
+    max-width:430px;
+    line-height:2;
+}
+
+.main-btn{
+    display:inline-block;
+    margin-top:30px;
+    background:white;
+    color:#29251f;
+    text-decoration:none;
+    padding:15px 30px;
+    font-size:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.main-btn:hover{
+    background:#b47b5b;
+    color:white;
+    transform:translateY(-4px);
+}
+
+/* COMMON SECTION */
+
+.section{
+    padding:80px 7%;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.heading small{
+    color:#b47b5b;
+    letter-spacing:3px;
+    font-weight:600;
+}
+
+.heading h2{
+    font-family:'Playfair Display',serif;
+    font-size:43px;
+    margin:10px 0;
+}
+
+.heading h2 span{
+    color:#b47b5b;
+    font-style:italic;
+}
+
+.heading p{
+    color:#888;
+    font-size:13px;
+}
+
+/* CATEGORY */
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.category-card{
+    height:420px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.category-card img{
+    height:100%;
+    width:100%;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.category-card:hover img{
+    transform:scale(1.08);
+}
+
+.category-card::after{
+    content:"";
+    position:absolute;
+    inset:40% 0 0;
+    background:linear-gradient(transparent,#0009);
+}
+
+.category-info{
+    position:absolute;
+    bottom:25px;
+    left:25px;
+    color:white;
+    z-index:2;
+}
+
+.category-info h3{
+    font-family:'Playfair Display',serif;
+    font-size:30px;
+}
+
+.category-info p{
+    font-size:12px;
+}
+
+/* PRODUCTS */
+
+.products{
+    background:#f0ede7;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+.product-card{
+    background:white;
+    padding-bottom:20px;
+    transition:.3s;
+    overflow:hidden;
+    text-align:center;
+}
+
+.product-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 10px 30px #00000012;
+}
+
+.product-image{
+    height:320px;
+    position:relative;
+    overflow:hidden;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.product-card:hover img{
+    transform:scale(1.07);
+}
+
+.tag{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:white;
+    padding:6px 12px;
+    font-size:10px;
+    z-index:2;
+}
+
+.product-card h3{
+    margin-top:15px;
+    font-size:14px;
+}
+
+.product-card .price{
+    color:#b47b5b;
+    font-weight:600;
+    margin:7px 0;
+}
+
+.buy-btn{
+    display:inline-block;
+    background:#29251f;
+    color:white;
+    padding:10px 22px;
+    font-size:11px;
+    text-decoration:none;
+    margin-top:5px;
+    transition:.3s;
+}
+
+.buy-btn:hover{
+    background:#b47b5b;
+}
+
+/* SALE BANNER */
+
+.sale-banner{
+    margin:70px 7%;
+    min-height:360px;
+    background:
+    linear-gradient(90deg,#17130fa8,#17130f25),
+    url('https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1800&q=85');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:6%;
+    color:white;
+}
+
+.sale-banner h2{
+    font-family:'Playfair Display',serif;
+    font-size:50px;
+}
+
+.sale-banner p{
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* NEW COLLECTION */
+
+.collection-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+}
+
+.collection-grid img{
+    width:100%;
+    height:480px;
+    object-fit:cover;
+}
+
+.collection-text h2{
+    font-family:'Playfair Display',serif;
+    font-size:45px;
+    margin:15px 0;
+}
+
+.collection-text p{
+    color:#777;
+    font-size:14px;
+    line-height:2;
+}
+
+.dark-btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:14px 25px;
+    background:#29251f;
+    color:white;
+    text-decoration:none;
+    font-size:12px;
+}
+
+/* WHY CHOOSE US */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.feature-card{
+    background:white;
+    padding:40px 20px;
+    text-align:center;
+    box-shadow:0 4px 20px #00000008;
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-7px);
+}
+
+.feature-card .icon{
+    font-size:35px;
+    color:#b47b5b;
+}
+
+.feature-card h3{
+    margin:15px 0 8px;
+    font-family:'Playfair Display',serif;
+    font-size:21px;
+}
+
+.feature-card p{
+    font-size:12px;
+    color:#888;
+}
+
+/* TESTIMONIAL */
+
+.testimonial{
+    background:#e9e1d7;
+    text-align:center;
+    padding:80px 10%;
+}
+
+.testimonial h2{
+    font-family:'Playfair Display',serif;
+    font-size:35px;
+    margin:15px 0;
+}
+
+.testimonial p{
+    color:#777;
+    font-size:13px;
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+    text-align:center;
+    padding:80px 7%;
+}
+
+.newsletter h2{
+    font-family:'Playfair Display',serif;
+    font-size:40px;
+}
+
+.newsletter p{
+    color:#888;
+    font-size:13px;
+    margin:10px 0 25px;
+}
+
+.newsletter input{
+    width:300px;
+    padding:15px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+.newsletter button{
+    padding:15px 25px;
+    border:none;
+    background:#29251f;
+    color:white;
+    cursor:pointer;
+}
+
+.newsletter button:hover{
+    background:#b47b5b;
+}
+
+/* FOOTER */
+
+footer{
+    background:#25231f;
+    color:white;
+    padding:55px 7% 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:30px;
+}
+
+.footer-grid h3{
+    margin-bottom:18px;
+    font-size:13px;
+}
+
+.footer-grid p,
+.footer-grid a{
+    color:#c6c0b6;
+    font-size:12px;
+    line-height:2.3;
+}
+
+.footer-grid a{
+    display:block;
+    text-decoration:none;
+}
+
+.footer-grid a:hover{
+    color:#d5a98d;
+}
+
+.copyright{
+    border-top:1px solid #555;
+    margin-top:35px;
+    padding-top:20px;
+    text-align:center;
+    color:#aaa;
+    font-size:11px;
+}
+
+/* ANIMATION */
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+    .product-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    nav{
+        gap:13px;
+    }
+
+}
+
+@media(max-width:600px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .header-btn{
+        display:none;
+    }
+
+    .hero{
+        height:520px;
+        background-position:58% center;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .section{
+        padding:55px 6%;
+    }
+
+    .heading h2{
+        font-size:32px;
+    }
+
+    .category-grid,
+    .product-grid,
+    .features,
+    .collection-grid{
+        grid-template-columns:1fr;
+    }
+
+    .category-card{
+        height:350px;
+    }
+
+    .product-image{
+        height:380px;
+    }
+
+    .collection-grid img{
+        height:350px;
+    }
+
+    .sale-banner h2{
+        font-size:35px;
+    }
+
+    .newsletter input{
+        width:100%;
+        margin-bottom:10px;
+    }
+
+    .newsletter button{
+        width:100%;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    FREE SHIPPING ON ORDERS ABOVE ₹1,999 ✦ NEW COLLECTION 2026
+</div>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">AURELIA<span>.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#products" class="header-btn">SHOP NOW ↗</a>
+
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <small>WELCOME TO AURELIA FASHION</small>
+
+        <h1>
+            Wear Your<br>
+            <span>Own Story.</span>
+        </h1>
+
+        <p>
+            Discover beautiful clothing, premium styles
+            and timeless fashion. Make every moment
+            fashionable with AURELIA.
+        </p>
+
+        <a href="#products" class="main-btn">
+            EXPLORE COLLECTION →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+
+    <div class="heading">
+        <small>FIND YOUR STYLE</small>
+        <h2>Shop By <span>Category</span></h2>
+        <p>Discover fashion made for everyone.</p>
+    </div>
+
+    <div class="category-grid">
+
+        <a href="#products" class="category-card">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Women's clothing collection">
+            <div class="category-info">
+                <h3>Women</h3>
+                <p>Explore Collection →</p>
+            </div>
+        </a>
+
+        <a href="#products" class="category-card">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="Men's fashion collection">
+            <div class="category-info">
+                <h3>Men</h3>
+                <p>Explore Collection →</p>
+            </div>
+        </a>
+
+        <a href="#products" class="category-card">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" alt="Fashion accessories and clothing">
+            <div class="category-info">
+                <h3>Accessories</h3>
+                <p>Explore Collection →</p>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="section products" id="products">
+
+    <div class="heading">
+        <small>OUR BEST COLLECTION</small>
+        <h2>Trending <span>Products</span></h2>
+        <p>Explore our handpicked fashion collection.</p>
+    </div>
+
+    <div class="product-grid">
+
+        <div class="product-card">
+            <div class="product-image">
+                <span class="tag">NEW</span>
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=750&q=85" alt="Elegant summer dress">
+            </div>
+            <h3>Elegant Summer Dress</h3>
+            <p class="price">₹1,499</p>
+            <a href="#contact" class="buy-btn">VIEW PRODUCT</a>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <span class="tag">POPULAR</span>
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=750&q=85" alt="Modern fashion outfit">
+            </div>
+            <h3>Urban Style Outfit</h3>
+            <p class="price">₹2,299</p>
+            <a href="#contact" class="buy-btn">VIEW PRODUCT</a>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <span class="tag">TRENDING</span>
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=750&q=85" alt="White cotton t-shirt">
+            </div>
+            <h3>Classic Cotton T-Shirt</h3>
+            <p class="price">₹899</p>
+            <a href="#contact" class="buy-btn">VIEW PRODUCT</a>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=750&q=85" alt="Elegant women's outfit">
+            </div>
+            <h3>Premium Fashion Wear</h3>
+            <p class="price">₹1,999</p>
+            <a href="#contact" class="buy-btn">VIEW PRODUCT</a>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=750&q=85" alt="Stylish men's clothing">
+            </div>
+            <h3>Premium Men's Outfit</h3>
+            <p class="price">₹1,799</p>
+            <a href="#contact" class="buy-btn">VIEW PRODUCT</a>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=750&q=85" alt="Casual fashion look">
+            </div>
+            <h3>Casual Fashion Wear</h3>
+            <p class="price">₹1,299</p>
+            <a href="#contact" class="buy-btn">VIEW PRODUCT</a>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=750&q=85" alt="Stylish fashion clothing">
+            </div>
+            <h3>Everyday Style</h3>
+            <p class="price">₹1,099</p>
+            <a href="#contact" class="buy-btn">VIEW PRODUCT</a>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=750&q=85" alt="Modern fashion collection">
+            </div>
+            <h3>Weekend Collection</h3>
+            <p class="price">₹1,599</p>
+            <a href="#contact" class="buy-btn">VIEW PRODUCT</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SALE BANNER -->
+<section class="sale-banner">
+
+    <div>
+        <small>YOUR STYLE. YOUR RULES.</small>
+        <h2>Fashion Never<br>Goes Out Of Style.</h2>
+        <p>Discover something beautiful today.</p>
+        <a href="#products" class="main-btn">SHOP COLLECTION →</a>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+
+    <div class="collection-grid">
+
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1100&q=85" alt="Fashion boutique clothing display">
+
+        <div class="collection-text">
+
+            <small>ABOUT AURELIA</small>
+
+            <h2>Fashion That<br><span>Your Life Deserves.</span></h2>
+
+            <p>
+                AURELIA is a modern fashion clothing store
+                created for people who love style and comfort.
+                We bring together beautiful designs,
+                modern trends and affordable fashion.
+            </p>
+
+            <a href="#products" class="dark-btn">DISCOVER MORE →</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+
+    <div class="heading">
+        <small>OUR PROMISE</small>
+        <h2>Why Choose <span>AURELIA?</span></h2>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="icon">✦</div>
+            <h3>Premium Quality</h3>
+            <p>Stylish and comfortable fashion products.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">♡</div>
+            <h3>Beautiful Designs</h3>
+            <p>Modern designs for your everyday style.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">♧</div>
+            <h3>Customer Support</h3>
+            <p>We care about your shopping experience.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+
+    <small>HAPPY CUSTOMERS</small>
+
+    <h2>"Style is a way to say<br>who you are."</h2>
+
+    <p>Discover your own fashion identity with AURELIA.</p>
+
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+
+    <h2>Join Our Fashion World</h2>
+
+    <p>Subscribe for new arrivals, fashion updates and special offers.</p>
+
+    <form action="#" method="get">
+
+        <input type="email" placeholder="Enter your email" required>
+
+        <button type="submit">SUBSCRIBE →</button>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <div class="logo">AURELIA<span>.</span></div>
+            <p>Everyday fashion, made special.</p>
+            <p>Style your life with confidence.</p>
+        </div>
+
+        <div>
+            <h3>QUICK LINKS</h3>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+        </div>
+
+        <div>
+            <h3>INFORMATION</h3>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact">Customer Care</a>
+        </div>
+
+        <div>
+            <h3>FOLLOW US</h3>
+            <a href="https://www.instagram.com/">Instagram</a>
+            <a href="https://www.facebook.com/">Facebook</a>
+            <a href="https://www.pinterest.com/">Pinterest</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 AURELIA | Created by Ankita Barik | B.Tech Project
+    </div>
+
+</footer>
+
+</body>
+</html>
